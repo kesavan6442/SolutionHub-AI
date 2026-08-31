@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const challengeController_1 = require("../controllers/challengeController");
+const router = (0, express_1.Router)();
+router.get('/', challengeController_1.getChallenges);
+router.get('/:id', challengeController_1.getChallengeById);
+router.post('/', challengeController_1.createChallenge);
+router.put('/:id', challengeController_1.updateChallenge);
+router.delete('/:id', challengeController_1.deleteChallenge);
+exports.default = router;

@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const universityController_1 = require("../controllers/universityController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const router = (0, express_1.Router)();
+router.get('/', universityController_1.getUniversities);
+router.get('/:id', universityController_1.getUniversityById);
+router.post('/', authMiddleware_1.protect, (0, authMiddleware_1.authorize)('ADMIN', 'UNIVERSITY_ADMIN'), universityController_1.createUniversity);
+exports.default = router;

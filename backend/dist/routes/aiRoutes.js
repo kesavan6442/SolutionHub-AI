@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const aiController_1 = require("../controllers/aiController");
+const router = (0, express_1.Router)();
+router.post('/classify', aiController_1.classify);
+router.post('/duplicate-check', aiController_1.checkDuplicates);
+router.post('/root-cause', aiController_1.rootCause);
+router.post('/match-projects', aiController_1.matchProjects);
+router.post('/analyze-challenge', aiController_1.analyzeFullChallenge);
+exports.default = router;

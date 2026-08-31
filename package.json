@@ -1,0 +1,16 @@
+{
+  "name": "solutionhub-ai",
+  "version": "1.0.0",
+  "description": "SolutionHub AI - Full Stack Societal Problem-to-Solution Ecosystem",
+  "scripts": {
+    "seed": "cd backend && npm run seed",
+    "ml": "python -m uvicorn ai.api.app:app --host 127.0.0.1 --port 8000",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm run dev",
+    "dev": "concurrently --kill-others -n \"PYTHON-ML,BACKEND,FRONTEND\" -c \"yellow,blue,green\" \"npm run ml\" \"npm run backend\" \"npm run frontend\"",
+    "start": "concurrently --kill-others -n \"PYTHON-ML,BACKEND,FRONTEND\" -c \"yellow,blue,green\" \"npm run ml\" \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const workflowController_1 = require("../controllers/workflowController");
+const router = (0, express_1.Router)();
+router.post('/projects/:id/join', workflowController_1.joinProject);
+router.put('/projects/:id/join/:requestId', workflowController_1.respondJoinRequest);
+router.post('/projects/:id/mentor', workflowController_1.requestMentorship);
+router.post('/projects/:id/collaborate', workflowController_1.requestCollaboration);
+router.put('/projects/:id/progress', workflowController_1.updateProgress);
+router.post('/projects/:id/complete', workflowController_1.completeProjectAndRecordImpact);
+router.get('/recommendations', workflowController_1.getMatchmakingRecommendations);
+exports.default = router;
